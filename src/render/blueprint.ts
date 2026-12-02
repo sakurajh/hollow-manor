@@ -255,7 +255,7 @@ export function renderBlueprint(manor: Manor): string {
       };
 
       return [
-        `<g class="room" data-room="${room.id}" role="listitem" aria-label="${escapeXml(`${room.name}, ${room.area} square metres, ${room.ghosts.length} apparitions`)}" style="--i:${index}">`,
+        `<g class="room" data-room="${room.id}" role="group" aria-label="${escapeXml(`${room.name}, ${room.area} square metres, ${room.ghosts.length} apparitions`)}" style="--i:${index}">`,
         `<rect class="room__floor" x="${round(x)}" y="${round(y)}" width="${round(w)}" height="${round(h)}" fill="${tint}" opacity="0.16"/>`,
         `<rect class="room__edge" x="${round(x + 0.6)}" y="${round(y + 0.6)}" width="${round(w - 1.2)}" height="${round(h - 1.2)}" fill="none" stroke="${tint}" stroke-width="0.8" opacity="0.42"/>`,
         `<rect class="room__hit" x="${round(x)}" y="${round(y)}" width="${round(w)}" height="${round(h)}" fill="transparent"/>`,
