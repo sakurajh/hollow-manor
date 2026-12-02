@@ -45,7 +45,7 @@ raycasting, github-actions
 **Try it out links**
 
 ```
-https://[[your-demo-url]]
+https://hollow-manor.app.workbuddy.host/?sharecode=N4QABNXE3Z
 https://github.com/sakurajh/hollow-manor
 ```
 
@@ -76,7 +76,7 @@ Checklist before you submit, because judges check these:
 **URL to a working demo / hosted application**
 
 ```
-https://[[your-demo-url]]
+https://hollow-manor.app.workbuddy.host/?sharecode=N4QABNXE3Z
 ```
 
 **Testing instructions or credentials**

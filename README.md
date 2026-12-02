@@ -18,6 +18,8 @@ or step inside and walk the halls in first person.</p>
   <img src="https://img.shields.io/badge/Kiroween-2026-ff8a4c?style=flat-square" alt="Kiroween 2026" />
 </p>
 
+<p><a href="https://hollow-manor.app.workbuddy.host/?sharecode=N4QABNXE3Z"><strong>Live demo →</strong></a></p>
+
 </div>
 
 ---
