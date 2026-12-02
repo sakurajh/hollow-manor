@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hollow Manor — a procedural haunted house</title>
+    <meta
+      name="description"
+      content="Type a seed and a haunted manor is drawn from it: rooms, corridors, doors, furniture and a roster of ghosts. Read the survey sheet, then walk the halls in first person."
+    />
+    <meta name="theme-color" content="#08050c" />
+    <meta property="og:title" content="Hollow Manor — a procedural haunted house" />
+    <meta
+      property="og:description"
+      content="Every seed raises a different haunted house. Survey it, then walk it."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0710'/%3E%3Ccircle cx='16' cy='14' r='6.5' fill='none' stroke='%23f0e6d2' stroke-width='1.4'/%3E%3Cpath d='M9.5 14a6.5 6.5 0 0 0 13 0' fill='none' stroke='%23f0e6d2' stroke-width='1.4'/%3E%3Cpath d='M8 27V19l8-6 8 6v8' fill='none' stroke='%23ff8a4c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+        <svg class="brand__sigil" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="15" r="8.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.75" />
+          <path d="M12 15a8.5 8.5 0 0 0 16 0" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.75" />
+          <path d="M8 35V24.6L20 15l12 9.6V35" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M17 35v-6.4h6V35" fill="none" stroke="#ff8a4c" stroke-width="1.3" />
+        </svg>
+        <div class="brand__text">
+          <h1 class="brand__name">Hollow Manor</h1>
+          <p class="brand__tag">A procedural haunted house. Every seed raises a different one.</p>
+        </div>
+      </div>
+      <nav class="site-actions" aria-label="Project">
+        <button class="chip-btn" id="sound" type="button" aria-pressed="false">
+          <span class="chip-btn__dot" aria-hidden="true"></span>
+          <span id="sound-label">Sound off</span>
+        </button>
+        <a class="chip-btn" href="https://github.com/sakurajh/hollow-manor" target="_blank" rel="noreferrer">
+          Source
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M5 3h4v4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="The manor">
+        <div class="stage__bar">
+          <form class="seed-form" id="seed-form">
+            <label class="seed-field">
+              <span class="seed-field__label">Seed</span>
+              <input
+                id="seed"
+                name="seed"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                maxlength="48"
+                placeholder="ash-veil-347"
+                aria-label="Manor seed"
+              />
+            </label>
+            <button class="btn btn--primary" type="submit">Raise the manor</button>
+            <button class="btn btn--quiet" type="button" id="reroll" title="Generate a random seed">
+              Surprise me
+            </button>
+          </form>
+
+          <div class="viewswitch" role="tablist" aria-label="View">
+            <button type="button" role="tab" id="tab-plan" data-view="plan" aria-selected="true">
+              Blueprint
+            </button>
+            <button type="button" role="tab" id="tab-walk" data-view="walk" aria-selected="false">
+              Walkthrough
+            </button>
+          </div>
+        </div>
+
+        <div class="stage__frame" id="stage-frame">
+          <div class="view view--plan" id="view-plan">
+            <div class="paper" id="plan-host"></div>
+            <p class="plan-hint">Hover a room for its record · click to pin</p>
+            <div class="plan-tip" id="plan-tip" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="view view--walk" id="view-walk" hidden>
+            <canvas id="walk-canvas" aria-label="First-person walkthrough of the manor"></canvas>
+            <div class="walk-hud">
+              <div class="walk-room" id="walk-room" aria-live="polite">
+                <span class="walk-room__name"></span>
+                <span class="walk-room__epithet"></span>
+              </div>
+              <div class="walk-reticle" aria-hidden="true"></div>
+              <div class="walk-map">
+                <canvas id="minimap" width="220" height="154" aria-hidden="true"></canvas>
+                <span class="walk-map__label">Ground floor</span>
+              </div>
+              <p class="walk-keys" id="walk-keys">
+                <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk
+                <span class="sep">·</span>
+                <kbd>Shift</kbd> run
+                <span class="sep">·</span>
+                <kbd>Esc</kbd> release
+              </p>
+              <p class="walk-whisper" id="walk-whisper" aria-live="polite"></p>
+            </div>
+            <div class="walk-prompt" id="walk-prompt">
+              <p class="walk-prompt__eyebrow">Enter the manor</p>
+              <p class="walk-prompt__title">The hall is dark and the candles are lit.</p>
+              <p class="walk-prompt__body">Click to look around, then walk with W A S D. The floor plan is on the right; press Esc to let go of the mouse.</p>
+              <button class="btn btn--primary" type="button" id="walk-enter">Step inside</button>
+            </div>
+            <button class="walk-forward" id="walk-forward" type="button">Hold to walk</button>
+          </div>
+        </div>
+
+        <div class="stage__foot">
+          <div class="chips" id="featured" aria-label="Featured seeds"></div>
+          <p class="stage__meta" id="stage-meta"></p>
+        </div>
+      </section>
+
+      <aside class="record" aria-label="Manor record">
+        <div class="record__head">
+          <p class="eyebrow">Manor record <span id="record-no">№ 0000</span></p>
+          <h2 class="record__name" id="manor-name">—</h2>
+          <p class="record__address" id="manor-address">—</p>
+          <p class="record__story" id="manor-story">—</p>
+        </div>
+
+        <dl class="stats">
+          <div class="stats__item"><dt>Rooms</dt><dd id="stat-rooms">—</dd></div>
+          <div class="stats__item"><dt>Floor</dt><dd id="stat-area">—</dd></div>
+          <div class="stats__item"><dt>Doors</dt><dd id="stat-doors">—</dd></div>
+          <div class="stats__item"><dt>Ghosts</dt><dd id="stat-ghosts">—</dd></div>
+        </dl>
+
+        <div class="dread">
+          <div class="dread__head">
+            <span>Dread index</span>
+            <span class="dread__word" id="dread-word">—</span>
+          </div>
+          <div class="dread__bar"><i id="dread-fill"></i></div>
+          <p class="dread__note" id="dread-note"></p>
+        </div>
+
+        <div class="record__tabs" role="tablist" aria-label="Manor details">
+          <button type="button" role="tab" data-panel="ghosts" aria-selected="true">Apparitions</button>
+          <button type="button" role="tab" data-panel="rooms" aria-selected="false">Room index</button>
+        </div>
+
+        <div class="record__body">
+          <ul class="roster" id="ghost-list"></ul>
+          <ol class="roomlist" id="room-list" hidden></ol>
+        </div>
+
+        <div class="record__foot">
+          <button class="btn btn--quiet btn--wide" type="button" id="export-json">
+            Export record
+          </button>
+          <button class="btn btn--quiet btn--wide" type="button" id="copy-link">Copy link</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Built for <span class="accent">Kiroween 2026</span>. Rooms are placed, corridors routed, walls
+        raised and ghosts cast entirely in the browser — no images, no server, no random numbers that
+        cannot be reproduced.
+      </p>
+      <p class="site-footer__meta">MIT licensed · <span id="footer-digest">—</span></p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Type-check on every source edit",
+  "description": "Keeps the strict TypeScript build green while the generator or the renderer is being changed.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*.ts"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run typecheck"
+  }
+}

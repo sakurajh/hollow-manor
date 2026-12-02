@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.tmp/
+.vite/
+.DS_Store
+Thumbs.db
+*.local
+
+# Kiro's runtime directory is generated from ./kiro by `npm run kiro:link`
+.kiro/

@@ -1,0 +1,25 @@
+{
+  "name": "hollow-manor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A procedural haunted-house generator with a first-person walkthrough. Every seed raises a different manor.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "kiro:link": "node scripts/kiro-link.mjs",
+    "shots": "node scripts/capture.mjs"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

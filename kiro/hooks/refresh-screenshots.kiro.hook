@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Refresh screenshots after a render change",
+  "description": "The README screenshots must match the shipped renderer. When a render file changes, ask the agent to rebuild the shot set before the change is considered done.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/render/**/*.ts",
+      "src/styles.css"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A renderer file changed. Run `npm run build`, start the preview server, run `npm run shots`, and report whether the blueprint and walkthrough screenshots still look correct. Call out any regression in room-label legibility, sheet framing or wall texture seams."
+  }
+}

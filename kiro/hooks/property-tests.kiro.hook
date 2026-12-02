@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "Property tests after generator changes",
+  "description": "The ten invariants in the design document are the contract for the generator. Run them whenever generation, the RNG or the serialiser changes.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/core/generator.ts",
+      "src/core/rng.ts",
+      "src/core/serialize.ts",
+      "tests/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm test"
+  }
+}
